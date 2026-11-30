@@ -3584,3 +3584,6 @@ h4 { font-size: 1rem; font-weight: 600; }
     font-weight: 600;
     text-decoration: underline;
 }
+
+/* inline links inside articles must be visible */
+.article-prose p a:not([class]),.article-prose li a:not([class]){text-decoration:underline;text-underline-offset:2px}
