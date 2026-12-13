@@ -973,4 +973,28 @@
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>
+    <url>
+        <loc>https://transferchair.my/media.html</loc>
+        <lastmod>2026-12-13</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://transferchair.my/media/afp-jerebu-permintaan-oksigen.html</loc>
+        <lastmod>2026-12-13</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.4</priority>
+    </url>
+    <url>
+        <loc>https://transferchair.my/media/ruang-bicara-aspirasi-ekonomi.html</loc>
+        <lastmod>2026-12-13</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.4</priority>
+    </url>
+    <url>
+        <loc>https://transferchair.my/media/superbrands-malaysia-ceo-interview.html</loc>
+        <lastmod>2026-12-13</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.4</priority>
+    </url>
 </urlset>
