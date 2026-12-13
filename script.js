@@ -14,7 +14,7 @@
     const TEL_SEND_TO = 'AW-795120559/Dc20CNbEwKEcEK-nkvsC';
 
     const bind = () => {
-        document.querySelectorAll('a[href*="wa.me/"]').forEach(a => {
+        document.querySelectorAll('a[href*="wa.me/60"]').forEach(a => {
             if (a.dataset.convBound) return;
             a.dataset.convBound = '1';
             a.addEventListener('click', () => {
@@ -374,7 +374,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // =============================================
     // Track WhatsApp Clicks (for analytics)
     // =============================================
-    document.querySelectorAll('a[href^="https://wa.me"]').forEach(link => {
+    document.querySelectorAll('a[href^="https://wa.me/60"]').forEach(link => {
         link.addEventListener('click', () => {
             if (typeof gtag === 'function') {
                 gtag('event', 'whatsapp_click', {
