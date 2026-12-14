@@ -3641,3 +3641,8 @@ h4 { font-size: 1rem; font-weight: 600; }
 
 /* Blog index: section heading above the card grid */
 .blog-grid-title { font-size: 1.5rem; margin-bottom: 20px; }
+
+/* Floating buttons step aside while a link/button passes under them (see script.js) */
+.whatsapp-float { transition: opacity .15s ease, visibility .15s ease, transform var(--transition), box-shadow var(--transition); }
+body.float-yield .whatsapp-float,
+body.float-yield .back-to-top.visible { opacity: 0; visibility: hidden; pointer-events: none; }

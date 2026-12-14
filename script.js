@@ -43,6 +43,43 @@
 })();
 
 // =============================================
+// Floating WhatsApp / back-to-top buttons step aside while a link or button
+// passes underneath them, so they never cover "Call Terus", "Beli Sekarang" etc.
+// =============================================
+(function () {
+    function init() {
+        var floats = Array.prototype.slice.call(document.querySelectorAll('.whatsapp-float, .back-to-top'));
+        if (!floats.length || !('IntersectionObserver' in window)) return;
+        var io = null, covered = new Set();
+        var targets = Array.prototype.filter.call(
+            document.querySelectorAll('a[href], button, summary, input, select, textarea'),
+            function (el) { return !floats.some(function (f) { return f === el || f.contains(el); }); }
+        );
+        function setup() {
+            if (io) io.disconnect();
+            covered.clear();
+            document.body.classList.remove('float-yield');
+            var top = Infinity, left = Infinity;
+            floats.forEach(function (f) {
+                var r = f.getBoundingClientRect();
+                if (r.width && r.height) { top = Math.min(top, r.top); left = Math.min(left, r.left); }
+            });
+            if (top === Infinity) return;
+            var m = '-' + Math.max(0, Math.floor(top - 8)) + 'px 0px 0px -' + Math.max(0, Math.floor(left - 8)) + 'px';
+            io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) { if (e.isIntersecting) covered.add(e.target); else covered.delete(e.target); });
+                document.body.classList.toggle('float-yield', covered.size > 0);
+            }, { rootMargin: m, threshold: 0 });
+            targets.forEach(function (t) { io.observe(t); });
+        }
+        setup();
+        var tm;
+        window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(setup, 200); }, { passive: true });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+// =============================================
 // Google Ads conversion tracking
 // Fires alongside default link behavior (preserves target="_blank").
 // gtag uses sendBeacon transport so events aren't dropped on nav.
