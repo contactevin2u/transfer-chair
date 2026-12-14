@@ -5,6 +5,81 @@
  */
 
 // =============================================
+// ChatBaby lead tracking for Google Ads visits (gclid).
+// Only links to the company's own WhatsApp number (wa.me/60...) count as a lead
+// and get a [REF:...] tag; a share link (wa.me/?text=...) is left alone.
+// =============================================
+(function () {
+    if (window.__tcLeadTracker) return;
+    window.__tcLeadTracker = true;
+    try {
+        var g = new URLSearchParams(location.search).get('gclid');
+        if (g) { localStorage.setItem('gclid', g); localStorage.setItem('gclid_landing', location.pathname); }
+    } catch (e) {}
+    function R() {
+        var c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = '';
+        for (var i = 0; i < 6; i++) r += c.charAt(Math.floor(Math.random() * c.length));
+        return r;
+    }
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href*="wa.me/60"]');
+        if (!a) return;
+        var g;
+        try { g = localStorage.getItem('gclid'); } catch (_) {}
+        if (!g) return;
+        if (a.getAttribute('data-ref')) return;
+        var ref = R();
+        try {
+            fetch('https://chatbaby-api.onrender.com/api/v1/tracking/lead', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ref: ref, gclid: g, page: location.pathname, landing: localStorage.getItem('gclid_landing') || location.pathname, timestamp: Date.now() }),
+                mode: 'cors', keepalive: true
+            }).catch(function () {});
+        } catch (_) {}
+        var u = a.href;
+        a.href = u + (u.indexOf('?text=') > -1 ? '%20%5BREF:' + ref + '%5D' : (u.indexOf('?') > -1 ? '&text=%5BREF:' + ref + '%5D' : '?text=%5BREF:' + ref + '%5D'));
+        a.setAttribute('data-ref', '1');
+    }, true);
+})();
+
+// =============================================
+// Floating WhatsApp / back-to-top buttons step aside while a link or button
+// passes underneath them, so they never cover "Call Terus", "Beli Sekarang" etc.
+// =============================================
+(function () {
+    function init() {
+        var floats = Array.prototype.slice.call(document.querySelectorAll('.whatsapp-float, .back-to-top'));
+        if (!floats.length || !('IntersectionObserver' in window)) return;
+        var io = null, covered = new Set();
+        var targets = Array.prototype.filter.call(
+            document.querySelectorAll('a[href], button, summary, input, select, textarea'),
+            function (el) { return !floats.some(function (f) { return f === el || f.contains(el); }); }
+        );
+        function setup() {
+            if (io) io.disconnect();
+            covered.clear();
+            document.body.classList.remove('float-yield');
+            var top = Infinity, left = Infinity;
+            floats.forEach(function (f) {
+                var r = f.getBoundingClientRect();
+                if (r.width && r.height) { top = Math.min(top, r.top); left = Math.min(left, r.left); }
+            });
+            if (top === Infinity) return;
+            var m = '-' + Math.max(0, Math.floor(top - 8)) + 'px 0px 0px -' + Math.max(0, Math.floor(left - 8)) + 'px';
+            io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) { if (e.isIntersecting) covered.add(e.target); else covered.delete(e.target); });
+                document.body.classList.toggle('float-yield', covered.size > 0);
+            }, { rootMargin: m, threshold: 0 });
+            targets.forEach(function (t) { io.observe(t); });
+        }
+        setup();
+        var tm;
+        window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(setup, 200); }, { passive: true });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+// =============================================
 // Google Ads conversion tracking
 // Fires alongside default link behavior (preserves target="_blank").
 // gtag uses sendBeacon transport so events aren't dropped on nav.

@@ -1,4 +1,16 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.transferchair.my" }],
+      "destination": "https://transferchair.my/:path*",
+      "permanent": true
+    },
+    { "source": "/blog", "destination": "/blog.html", "permanent": true },
+    { "source": "/blog/", "destination": "/blog.html", "permanent": true },
+    { "source": "/media", "destination": "/media.html", "permanent": true },
+    { "source": "/media/", "destination": "/media.html", "permanent": true }
+  ]
 }
