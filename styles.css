@@ -3587,3 +3587,32 @@ h4 { font-size: 1rem; font-weight: 600; }
 
 /* inline links inside articles must be visible */
 .article-prose p a:not([class]),.article-prose li a:not([class]){text-decoration:underline;text-underline-offset:2px}
+
+/* Product cards outside the dark product section (hoist rental box, commode):
+   the default card is white text on a 5% white glass panel, unreadable on a light section. */
+.section:not(.section-dark) .product-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: none;
+}
+.section:not(.section-dark) .product-card:hover {
+    background: var(--white);
+    border-color: var(--primary-200);
+    box-shadow: var(--shadow-lg);
+}
+.section:not(.section-dark) .product-content h3 { color: var(--gray-900); }
+.section:not(.section-dark) .product-content p { color: var(--gray-700); }
+.section:not(.section-dark) .product-content a:not(.btn) { color: var(--primary-700); text-decoration: underline; }
+.section:not(.section-dark) .product-price .price-label { color: var(--gray-600); }
+.section:not(.section-dark) .product-price .price-amount { color: var(--gray-900); }
+.section:not(.section-dark) .product-price .price-amount span { color: var(--gray-600); }
+
+/* Delivery fee table (homepage #penghantaran) */
+.fee-table-wrap { margin: 20px 0 28px; overflow-x: auto; }
+.fee-table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: var(--radius-md); overflow: hidden; font-size: 15px; }
+.fee-table caption { text-align: left; font-weight: 700; color: var(--gray-900); padding: 0 0 8px; }
+.fee-table th, .fee-table td { padding: 10px 12px; border-bottom: 1px solid var(--gray-200); text-align: left; color: var(--gray-700); vertical-align: top; }
+.fee-table th { background: var(--primary-50); color: var(--gray-900); font-weight: 600; }
+.fee-table td:last-child { font-weight: 700; color: var(--gray-900); white-space: nowrap; }
+.fee-branches { font-size: 14px; color: var(--gray-600); margin-top: 10px; }
