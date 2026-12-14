@@ -3616,3 +3616,16 @@ h4 { font-size: 1rem; font-weight: 600; }
 .fee-table th { background: var(--primary-50); color: var(--gray-900); font-weight: 600; }
 .fee-table td:last-child { font-weight: 700; color: var(--gray-900); white-space: nowrap; }
 .fee-branches { font-size: 14px; color: var(--gray-600); margin-top: 10px; }
+
+/* Hero: real product photo on a white ground */
+.hero-image img { border-radius: var(--radius-xl); background: var(--white); }
+
+/* Use-case cards without a photo (the generated scenes were removed) */
+.usecase-card-text { aspect-ratio: auto; background: var(--white); border: 1px solid var(--gray-200); cursor: default; }
+.usecase-card-text .usecase-overlay { position: static; height: auto; background: none; color: var(--gray-700); padding: 24px; justify-content: flex-start; }
+.usecase-card-text .usecase-overlay h3 { color: var(--gray-900); }
+.usecase-card-text .usecase-overlay p { color: var(--gray-600); font-size: 0.95rem; line-height: 1.6; }
+@media (max-width: 768px) { .usecase-card-text { aspect-ratio: auto; } }
+
+/* Guide row without a photo (no real hoist photo yet) */
+.guide-row-noimg { grid-template-columns: 1fr; }
