@@ -60,12 +60,11 @@
     <noscript><link rel="stylesheet" href="/styles.min.css"></noscript>
     <link rel="preload" as="image" href="/images/kerusi-pindah-pesakit-hydraulik.webp" imagesrcset="/images/kerusi-pindah-pesakit-hydraulik-560.webp 560w, /images/kerusi-pindah-pesakit-hydraulik.webp 1080w" imagesizes="(max-width: 480px) 320px, (max-width: 1024px) 400px, 560px" fetchpriority="high">
 
-    <!-- Schema.org - MedicalBusiness -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "MedicalBusiness",
-        "name": "Alat Pindah & Angkat Pesakit - AA Alive Sdn. Bhd.",
+        "name": "AA Alive Sdn Bhd",
         "description": "Alat pindah pesakit dan angkat pesakit dari katil ke kerusi roda, tandas atau kereta. Transfer chair & hoist elektrik, hydraulik dan manual di Malaysia. Ansuran tanpa deposit.",
         "url": "https://transferchair.my/",
         "image": "https://transferchair.my/images/kerusi-pindah-pesakit-hydraulik-og.jpg",
@@ -82,24 +81,42 @@
         "openingHoursSpecification": [
             {
                 "@type": "OpeningHoursSpecification",
-                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                "dayOfWeek": [
+                    "Monday",
+                    "Tuesday",
+                    "Wednesday",
+                    "Thursday",
+                    "Friday"
+                ],
                 "opens": "09:00",
                 "closes": "18:00"
             },
             {
                 "@type": "OpeningHoursSpecification",
-                "dayOfWeek": ["Saturday", "Sunday"],
+                "dayOfWeek": [
+                    "Saturday",
+                    "Sunday"
+                ],
                 "opens": "09:00",
                 "closes": "16:00"
             }
         ],
-        "priceRange": "$$",
-        "areaServed": ["Selangor", "Kuala Lumpur", "Malaysia"],
-        "serviceType": ["Alat Pindah Pesakit", "Alat Angkat Pesakit", "Transfer Chair", "Hoist Pesakit", "Kerusi Pindah Pesakit"]
+        "areaServed": {
+            "@type": "Country",
+            "name": "Malaysia"
+        },
+        "serviceType": [
+            "Alat Pindah Pesakit",
+            "Alat Angkat Pesakit",
+            "Transfer Chair",
+            "Hoist Pesakit",
+            "Kerusi Pindah Pesakit"
+        ],
+        "@id": "https://transferchair.my/#organization",
+        "email": "contact@evin2u.com"
     }
     </script>
 
-    <!-- Schema.org - FAQ -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -107,10 +124,26 @@
         "mainEntity": [
             {
                 "@type": "Question",
+                "name": "Boleh sewa ke, atau kena beli je?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Hoist boleh sewa. Transfer chair kami jual sahaja. Sewa hoist pesakit RM500 sebulan, minimum 1 bulan, tiada deposit. Caj hantar dan ambil semula ikut lokasi: RM100 setiap satu di Lembah Klang, kawasan lain kami sahkan di WhatsApp. Transfer chair dan transfer wheelchair dijual secara tunai atau ansuran 6 bulan tanpa deposit."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Ada commode chair (kerusi tandas) tak?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Ada. Kami stok commode chair statik (diletak di sisi katil, bekas boleh tanggal) dan commode wheelchair beroda (boleh ditolak terus ke bilik air, jadi pesakit tak perlu dipindahkan dua kali). Tinggi tempat duduk boleh dilaras dan rangka mudah dibasuh. WhatsApp kami untuk harga dan stok semasa."
+                }
+            },
+            {
+                "@type": "Question",
                 "name": "Berapa harga alat pindah pesakit (transfer chair & hoist)?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Harga tunai: Transfer Wheelchair (Hydraulic) RM2,389, Transfer Hoist (Hydraulic) RM2,580 dan Transfer Hoist (Electric) RM3,459. Harga Transfer Wheelchair (Manual) kami beri di WhatsApp. Harga bergantung pada jenis — transfer chair elektrik, hydraulik, manual, atau hoist."
+                    "text": "Harga tunai: Transfer Wheelchair (Hydraulic) RM2,389, Transfer Hoist (Hydraulic) RM2,580 dan Transfer Hoist (Electric) RM3,459. Harga Transfer Wheelchair (Manual) kami beri di WhatsApp. Harga bergantung pada jenis — transfer chair elektrik, hydraulik, manual, atau hoist. WhatsApp kami untuk senarai harga penuh."
                 }
             },
             {
@@ -118,36 +151,77 @@
                 "name": "Boleh bayar ansuran ke?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Boleh. Ansuran 6 bulan tanpa deposit: RM414 x 6 bulan untuk Transfer Wheelchair (Hydraulic), RM446 x 6 bulan untuk Transfer Hoist (Hydraulic) dan RM600 x 6 bulan untuk Transfer Hoist (Electric). Jumlah bayaran ansuran lebih tinggi sedikit daripada harga tunai. WhatsApp kami untuk mohon.</script>
-
-    <!-- Schema.org - Product -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Product",
-        "name": "Alat Pindah & Angkat Pesakit Malaysia — Transfer Chair & Hoist",
-        "description": "Alat pindah pesakit dan hoist angkat pesakit dari katil ke kerusi roda, tandas, atau kereta. Seorang penjaga pun cukup — tak perlu angkat manual. Dari RM2,389, ansuran tanpa deposit.",
-        "image": [
-            "https://transferchair.my/images/kerusi-pindah-pesakit-hydraulik-og.jpg",
-            "https://transferchair.my/images/kerusi-pindah-pesakit-hydraulik-og.jpg",
-            "https://transferchair.my/images/kerusi-pindah-pesakit-hydraulik-og.jpg"
-        ],
-        "brand": {
-            "@type": "Brand",
-            "name": "Transfer Chair"
-        },
-        "offers": {
-            "@type": "Offer",
-            "priceCurrency": "MYR",
-            "price": "2400",
-            "availability": "https://schema.org/InStock",
-            "seller": {
-                "@type": "Organization",
-                "name": "AA Alive Sdn. Bhd."
+                    "text": "Boleh. Ansuran 6 bulan tanpa deposit: RM414 x 6 bulan untuk Transfer Wheelchair (Hydraulic), RM446 x 6 bulan untuk Transfer Hoist (Hydraulic) dan RM600 x 6 bulan untuk Transfer Hoist (Electric). Jumlah bayaran ansuran lebih tinggi sedikit daripada harga tunai. WhatsApp kami untuk mohon."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Berapa lama warranty?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Semua transfer chair kami datang dengan warranty 2 tahun. Meliputi motor, bateri, dan frame. Kerosakan dalam tempoh warranty? Kami repair atau ganti percuma. Spare parts juga tersedia untuk pembelian selepas warranty tamat."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Berapa lama penghantaran alat angkat pesakit?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Di Semenanjung, lori kami boleh hantar pada hari yang sama: caj RM100 di Lembah Klang dan RM150 ke tempat lain. Kurier pula RM25 di Semenanjung dan RM250 ke Sabah dan Sarawak, yang dilayan oleh cawangan kami di Kota Kinabalu dan Kuching."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Apa beza transfer chair elektrik, hydraulik, manual dan hoist?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Elektrik guna motor untuk angkat pesakit secara automatik — mudah dikendalikan. Hydraulik guna sistem pam tangan — lebih murah tapi masih tak perlu angkat manual. Manual pula asas dan sesuai untuk pesakit yang masih boleh bantu diri sedikit."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Ada harga khas untuk pembelian pukal?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Ada! Untuk pembelian 3 unit ke atas, kami tawarkan harga khas. Sesuai untuk hospital, klinik, dan pusat jagaan. Invoice rasmi disediakan untuk tujuan procurement. WhatsApp kami untuk sebut harga."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Jenis alat pindah pesakit apa yang ada?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Kami ada pelbagai jenis — transfer chair manual (kerusi roda pindah pesakit), transfer chair hydraulik (sistem pam tangan untuk angkat), hoist hydraulik (angkat pesakit dari katil), dan hoist elektrik (angkat automatik dengan satu butang, mudah untuk penjaga seorang). Tak pasti nak pilih yang mana? WhatsApp kami, kami cadangkan."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Boleh ambil sendiri ke?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Boleh! Kalau nak jimat kos penghantaran, datang je ke warehouse dan showroom kami di Batu Caves, Selangor. WhatsApp dulu untuk arrange masa pickup."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Alat angkat pesakit ini boleh tahan berapa berat?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Bergantung pada model — model standard tahan 110-130kg, manakala model Heavy Duty tahan sehingga 150kg. WhatsApp kami dengan berat pesakit, kami cadangkan model yang sesuai."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Waktu operasi bila?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Isnin sampai Jumaat: 9 pagi - 6 petangSabtu & Ahad: 9 pagi - 4 petang (talian kecemasan)WhatsApp boleh buat inquiry 24/7 — kami akan balas secepat mungkin."
+                }
             }
-        }
+        ]
     }
     </script>
+
 
     <!-- Schema.org - Breadcrumb -->
     <script type="application/ld+json">
@@ -165,14 +239,12 @@
     }
     </script>
 
-    <!-- Schema.org - HowTo -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "HowTo",
         "name": "Cara Beli Alat Pindah Pesakit (Transfer Chair & Hoist) di Malaysia",
         "description": "4 langkah mudah untuk membeli alat pindah pesakit dari AA Alive Sdn. Bhd. — dari WhatsApp hingga penghantaran ke pintu rumah.",
-        "totalTime": "PT24H",
         "step": [
             {
                 "@type": "HowToStep",
@@ -190,7 +262,7 @@
                 "@type": "HowToStep",
                 "position": 3,
                 "name": "Kami Hantar",
-                "text": "Penghantaran untuk Selangor & KL. Nak ambil sendiri di Batu Caves pun boleh."
+                "text": "Di Semenanjung, lori kami boleh hantar pada hari yang sama (RM100 di Lembah Klang, RM150 di tempat lain). Nak ambil sendiri di Batu Caves pun boleh."
             },
             {
                 "@type": "HowToStep",
@@ -202,16 +274,13 @@
     }
     </script>
 
-    <!-- Schema.org - Service -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "Service",
         "serviceType": "Alat Pindah Pesakit & Hoist — Jualan & Penghantaran",
         "provider": {
-            "@type": "MedicalBusiness",
-            "name": "AA Alive Sdn. Bhd.",
-            "url": "https://transferchair.my/"
+            "@id": "https://transferchair.my/#organization"
         },
         "areaServed": {
             "@type": "Country",
@@ -232,9 +301,9 @@
                         "priceCurrency": "MYR",
                         "url": "https://transferchair.my/",
                         "seller": {
-                            "@type": "Organization",
-                            "name": "AA Alive Sdn. Bhd."
-                        }
+                            "@id": "https://transferchair.my/#organization"
+                        },
+                        "availability": "https://schema.org/InStock"
                     }
                 },
                 {
@@ -242,32 +311,80 @@
                     "name": "Transfer Hoist (Hydraulic)",
                     "description": "Hoist pindah pesakit dengan sistem hydraulik — angkat pesakit dari katil ke kerusi roda, bilik air, atau kereta. Seorang penjaga pun boleh kendalikan tanpa perlu angkat manual.",
                     "image": "https://transferchair.my/images/Transfer%20Hoist%20(Hydraulic).webp",
-                    "offers": {
-                        "@type": "Offer",
-                        "price": "2580",
-                        "priceCurrency": "MYR",
-                        "url": "https://transferchair.my/",
-                        "seller": {
-                            "@type": "Organization",
-                            "name": "AA Alive Sdn. Bhd."
+                    "offers": [
+                        {
+                            "@type": "Offer",
+                            "price": "2580",
+                            "priceCurrency": "MYR",
+                            "url": "https://transferchair.my/",
+                            "seller": {
+                                "@id": "https://transferchair.my/#organization"
+                            },
+                            "availability": "https://schema.org/InStock"
+                        },
+                        {
+                            "@type": "Offer",
+                            "name": "Sewa bulanan",
+                            "price": "500",
+                            "priceCurrency": "MYR",
+                            "url": "https://transferchair.my/#sewa-beli",
+                            "businessFunction": "http://purl.org/goodrelations/v1#LeaseOut",
+                            "priceSpecification": {
+                                "@type": "UnitPriceSpecification",
+                                "price": "500",
+                                "priceCurrency": "MYR",
+                                "unitCode": "MON",
+                                "referenceQuantity": {
+                                    "@type": "QuantitativeValue",
+                                    "value": 1,
+                                    "unitCode": "MON"
+                                }
+                            },
+                            "seller": {
+                                "@id": "https://transferchair.my/#organization"
+                            }
                         }
-                    }
+                    ]
                 },
                 {
                     "@type": "Product",
                     "name": "Transfer Hoist (Electric)",
                     "description": "Hoist pindah pesakit dengan motor elektrik — angkat dan turunkan pesakit secara automatik dengan satu butang. Mudah dikendalikan, seorang penjaga pun cukup.",
                     "image": "https://transferchair.my/images/Transfer%20Hoist%20(Electric).webp",
-                    "offers": {
-                        "@type": "Offer",
-                        "price": "3459",
-                        "priceCurrency": "MYR",
-                        "url": "https://transferchair.my/",
-                        "seller": {
-                            "@type": "Organization",
-                            "name": "AA Alive Sdn. Bhd."
+                    "offers": [
+                        {
+                            "@type": "Offer",
+                            "price": "3459",
+                            "priceCurrency": "MYR",
+                            "url": "https://transferchair.my/",
+                            "seller": {
+                                "@id": "https://transferchair.my/#organization"
+                            },
+                            "availability": "https://schema.org/InStock"
+                        },
+                        {
+                            "@type": "Offer",
+                            "name": "Sewa bulanan",
+                            "price": "500",
+                            "priceCurrency": "MYR",
+                            "url": "https://transferchair.my/#sewa-beli",
+                            "businessFunction": "http://purl.org/goodrelations/v1#LeaseOut",
+                            "priceSpecification": {
+                                "@type": "UnitPriceSpecification",
+                                "price": "500",
+                                "priceCurrency": "MYR",
+                                "unitCode": "MON",
+                                "referenceQuantity": {
+                                    "@type": "QuantitativeValue",
+                                    "value": 1,
+                                    "unitCode": "MON"
+                                }
+                            },
+                            "seller": {
+                                "@id": "https://transferchair.my/#organization"
+                            }
                         }
-                    }
+                    ]
                 }
             ]
         }
